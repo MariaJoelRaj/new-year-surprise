@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #401044, #100619 65%, #050208);
+  color: white;
+  font-family: Georgia, serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(#ffb6d9 1px, transparent 1px);
+  background-size: 55px 55px, 85px 85px;
+  animation: twinkle 5s infinite alternate;
+  opacity: .5;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; }
+  to { opacity: .8; }
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 600px;
+  padding: 35px 22px;
+  border: 1px solid rgba(255, 190, 220, .35);
+  border-radius: 25px;
+  background: rgba(255,255,255,.07);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 40px rgba(255, 50, 150, .2);
+}
+
+.rose {
+  font-size: 55px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+h1 {
+  font-size: clamp(35px, 9vw, 55px);
+  color: #ffb6d9;
+  margin: 15px 0;
+  text-shadow: 0 0 20px #ff4f9a;
+}
+
+.year {
+  font-size: 65px;
+  font-weight: bold;
+  color: #ffd5e8;
+  letter-spacing: 8px;
+  text-shadow: 0 0 25px #ff4f9a;
+}
+
+.subtitle {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #f6dce9;
+  margin: 20px 0;
+}
+
+button {
+  background: linear-gradient(45deg, #ff4f91, #a735aa);
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+  box-shadow: 0 0 20px #ff4f9180;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.07);
+}
+
+#letter {
+  display: none;
+  margin-top: 25px;
+  line-height: 1.9;
+  color: #ffe0ed;
+  font-size: 17px;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: rise 7s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.footer {
+  margin-top: 30px;
+  color: #d9a9c5;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+  <div class="rose">🌹</div>
+
+  <p style="letter-spacing:4px;color:#ffb6d9;">
+    A SPECIAL WISH FOR YOU
+  </p>
+
+  <h1>Happy New Year</h1>
+
+  <div class="year">2027</div>
+
+  <p class="subtitle">
+    A new year, a new chapter,<br>
+    and another beautiful year of memories. ❤️
+  </p>
+
+  <button onclick="showLetter()">
+    Open Your Surprise 💌
+  </button>
+
+  <div id="letter">
+    <h2 style="color:#ff9fc9;">To Someone Special ❤️</h2>
+
+    As this new year begins, I just want you to know
+    how special you are to me.
+
+    <br><br>
+
+    Thank you for being part of my life.
+    May this year bring you endless happiness,
+    beautiful opportunities, peaceful days
+    and countless reasons to smile.
+
+    <br><br>
+
+    No matter what this year brings,
+    I hope we create more wonderful memories together.
+
+    <br><br>
+
+    **Here's to another beautiful chapter.**
+
+    <br><br>
+
+    Always keep smiling. ❤️
+
+    <br><br>
+
+    <span style="font-size:25px;">✨🌹❤️🌹✨</span>
+  </div>
+
+  <div class="footer">
+    Made with love, just for you ❤️
+  </div>
+
+</div>
+
+<script>
+function showLetter() {
+  const letter = document.getElementById("letter");
+
+  if (letter.style.display === "block") {
+    letter.style.display = "none";
+  } else {
+    letter.style.display = "block";
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["❤️", "💗", "✨", "🌹"][
+    Math.floor(Math.random() * 4)
+  ];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (12 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
