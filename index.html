@@ -4,232 +4,258 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy New Year 2027 ❤️</title>
+<title>For My Special Girl ❤️</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#100719;color:white;
+ font-family:Georgia,serif;
+ overflow-x:hidden;text-align:center;
 }
-
-body {
-  min-height: 100vh;
-  background: radial-gradient(circle at top, #401044, #100619 65%, #050208);
-  color: white;
-  font-family: Georgia, serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow-x: hidden;
-  text-align: center;
+section{padding:65px 20px}
+.hero{
+ min-height:100vh;display:flex;align-items:center;
+ justify-content:center;flex-direction:column;
+ background:linear-gradient(#17071c99,#17071cdd),
+ url('https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=1200')
+ center/cover;
 }
-
-.stars {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(white 1px, transparent 1px),
-    radial-gradient(#ffb6d9 1px, transparent 1px);
-  background-size: 55px 55px, 85px 85px;
-  animation: twinkle 5s infinite alternate;
-  opacity: .5;
+.small{letter-spacing:5px;color:#ffbfd9;font-size:12px}
+h1{
+ color:#ffc1dd;font-size:clamp(40px,10vw,68px);
+ text-shadow:0 0 25px #ff3d9b;
+ margin:20px 0;
 }
-
-@keyframes twinkle {
-  from { opacity: .2; }
-  to { opacity: .8; }
+.year{font-size:75px;color:#ffe0ec;letter-spacing:8px}
+p{line-height:1.9}
+.hero p{max-width:500px;color:#f9dce9;font-size:17px}
+button{
+ border:0;border-radius:30px;padding:15px 28px;
+ background:linear-gradient(45deg,#ff478f,#a43cb9);
+ color:white;font-size:16px;margin:20px 0;
+ cursor:pointer;
+ box-shadow:0 0 20px #ff478f66;
 }
-
-.container {
-  position: relative;
-  z-index: 2;
-  width: 90%;
-  max-width: 600px;
-  padding: 35px 22px;
-  border: 1px solid rgba(255, 190, 220, .35);
-  border-radius: 25px;
-  background: rgba(255,255,255,.07);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 0 40px rgba(255, 50, 150, .2);
+h2{font-size:32px;color:#ffb8d6;margin-bottom:25px}
+.gallery{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:14px;max-width:700px;margin:30px auto;
 }
-
-.rose {
-  font-size: 55px;
-  animation: float 3s ease-in-out infinite;
+.gallery img{
+ width:100%;height:220px;object-fit:cover;
+ border-radius:18px;border:1px solid #ffb8d655;
 }
-
-@keyframes float {
-  50% { transform: translateY(-12px); }
+.gallery img:first-child{grid-column:span 2;height:260px}
+.story{background:linear-gradient(#1b0b27,#2b102c)}
+.poem{
+ max-width:600px;margin:20px auto;
+ padding:25px 20px;
+ background:#ffffff0c;border:1px solid #ffb8d633;
+ border-radius:18px;color:#ffe2ed;
+ font-size:17px;
 }
-
-h1 {
-  font-size: clamp(35px, 9vw, 55px);
-  color: #ffb6d9;
-  margin: 15px 0;
-  text-shadow: 0 0 20px #ff4f9a;
+.poem p{margin:12px 0}
+.letter{
+ max-width:600px;margin:25px auto;
+ padding:30px 22px;border-radius:20px;
+ background:#ffffff0d;border:1px solid #ffb8d655;
+ color:#ffe2ed;line-height:2;
+ display:none;
+ animation:appear 1s ease;
 }
-
-.year {
-  font-size: 65px;
-  font-weight: bold;
-  color: #ffd5e8;
-  letter-spacing: 8px;
-  text-shadow: 0 0 25px #ff4f9a;
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
 }
-
-.subtitle {
-  font-size: 17px;
-  line-height: 1.8;
-  color: #f6dce9;
-  margin: 20px 0;
+.final{
+ background:linear-gradient(#210c2b,#08030e);
+ min-height:60vh;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;
 }
-
-button {
-  background: linear-gradient(45deg, #ff4f91, #a735aa);
-  color: white;
-  border: none;
-  padding: 15px 25px;
-  border-radius: 30px;
-  font-size: 16px;
-  cursor: pointer;
-  margin-top: 15px;
-  box-shadow: 0 0 20px #ff4f9180;
-  transition: .3s;
+.final p{max-width:550px;color:#f8d9e7;font-size:18px}
+footer{padding:25px;color:#d9a9c5;font-size:13px}
+.heart{
+ position:fixed;bottom:-30px;pointer-events:none;
+ animation:rise linear forwards;z-index:10;
 }
-
-button:hover {
-  transform: scale(1.07);
-}
-
-#letter {
-  display: none;
-  margin-top: 25px;
-  line-height: 1.9;
-  color: #ffe0ed;
-  font-size: 17px;
-  animation: appear 1s ease;
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.heart {
-  position: fixed;
-  bottom: -30px;
-  animation: rise 7s linear infinite;
-  pointer-events: none;
-  z-index: 1;
-}
-
-@keyframes rise {
-  to {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-.footer {
-  margin-top: 30px;
-  color: #d9a9c5;
-  font-size: 13px;
+@keyframes rise{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
 }
 </style>
 </head>
 
 <body>
 
-<div class="stars"></div>
+<section class="hero">
+ <div class="small">A LITTLE SOMETHING FROM MY HEART</div>
+ <div style="font-size:55px">🌹</div>
+ <h1>Happy New Year</h1>
+ <div class="year">2027</div>
+ <p>
+ A new year is here, and I have a thousand beautiful
+ wishes for the person who makes my days special. ❤️
+ </p>
+ <button onclick="document.getElementById('memories').scrollIntoView()">
+ Start Your Surprise ✨
+ </button>
+ <p>Scroll down, sweetheart ↓</p>
+</section>
 
-<div class="container">
+<section id="memories" class="story">
+ <h2>A Little World Of Love 🌷</h2>
+ <p style="color:#f5c8df">
+ Some moments are beautiful, some memories are precious,
+ and some people make everything feel special.
+ </p>
 
-  <div class="rose">🌹</div>
+ <div class="gallery">
+  <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=1000"
+       alt="Beautiful flowers">
+  <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700"
+       alt="Flowers in a garden">
+  <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=700"
+       alt="Romantic scenery">
+ </div>
+</section>
 
-  <p style="letter-spacing:4px;color:#ffb6d9;">
-    A SPECIAL WISH FOR YOU
+<section>
+ <h2>Words From My Heart ❤️</h2>
+
+ <div class="poem">
+  <h3>01. You Are Special</h3>
+  <p>
+  If the stars could speak tonight,<br>
+  They would tell you how beautifully you shine.<br>
+  If the flowers could share their fragrance,<br>
+  They would remind you how special you are.
   </p>
+ </div>
 
-  <h1>Happy New Year</h1>
-
-  <div class="year">2027</div>
-
-  <p class="subtitle">
-    A new year, a new chapter,<br>
-    and another beautiful year of memories. ❤️
+ <div class="poem">
+  <h3>02. A New Beginning</h3>
+  <p>
+  Another year, another sunrise,<br>
+  Another thousand reasons to smile.<br>
+  May happiness find your doorstep,<br>
+  And may your dreams travel every mile.
   </p>
+ </div>
 
-  <button onclick="showLetter()">
-    Open Your Surprise 💌
-  </button>
+ <div class="poem">
+  <h3>03. My Wish For You</h3>
+  <p>
+  May your mornings be filled with hope,<br>
+  May your evenings bring you peace.<br>
+  May every little dream you carry<br>
+  Find a beautiful way to come true.
+  </p>
+ </div>
 
-  <div id="letter">
-    <h2 style="color:#ff9fc9;">To Someone Special ❤️</h2>
+ <div class="poem">
+  <h3>04. Always Keep Smiling</h3>
+  <p>
+  Even on days when the sky isn't blue,<br>
+  I hope you remember how wonderful you are.<br>
+  Never stop believing in yourself,<br>
+  Because your dreams are never too far.
+  </p>
+ </div>
+</section>
 
-    As this new year begins, I just want you to know
-    how special you are to me.
+<section class="story">
+ <div style="font-size:55px">💌</div>
+ <h2>A Letter Just For You</h2>
+ <p style="color:#f5c8df">
+ There is something more I want you to read...
+ </p>
 
-    <br><br>
+ <button onclick="openLetter()">Open My Heart ❤️</button>
 
-    Thank you for being part of my life.
-    May this year bring you endless happiness,
-    beautiful opportunities, peaceful days
-    and countless reasons to smile.
+ <div class="letter" id="letter">
+  <h2>To My Sweetheart 🌹</h2>
 
-    <br><br>
+  As we welcome 2027, I want to wish you
+  something more beautiful than words can express.
 
-    No matter what this year brings,
-    I hope we create more wonderful memories together.
+  <br><br>
 
-    <br><br>
+  Thank you for being a part of my life.
+  Your presence has given me memories
+  that I will always treasure.
 
-    **Here's to another beautiful chapter.**
+  <br><br>
 
-    <br><br>
+  I wish you success in everything you do,
+  courage when life gets difficult,
+  peace when your mind feels tired,
+  and happiness in every little moment.
 
-    Always keep smiling. ❤️
+  <br><br>
 
-    <br><br>
+  I don't know what every tomorrow will bring,
+  but I hope we continue to understand,
+  encourage and support each other.
 
-    <span style="font-size:25px;">✨🌹❤️🌹✨</span>
-  </div>
+  <br><br>
 
-  <div class="footer">
-    Made with love, just for you ❤️
-  </div>
+  I hope this year gives us countless
+  beautiful memories, silly laughs,
+  meaningful conversations and unforgettable days.
 
-</div>
+  <br><br>
+
+  You deserve all the happiness in this world.
+
+  <br><br>
+
+  **Happy New Year, my sweetheart!** ❤️
+
+  <br><br>
+  🌹 With love, always 🌹
+ </div>
+</section>
+
+<section class="final">
+ <div style="font-size:55px">💗</div>
+ <h2>Here's To Us & 2027</h2>
+ <p>
+ If I could make one wish for this new year,
+ it would be to see you happy, confident,
+ loved and smiling through every chapter of life.
+ </p>
+ <h1 style="font-size:40px">Happy New Year! ✨</h1>
+ <p>Made with love, just for you ❤️</p>
+ <p style="margin-top:25px">Forever grateful for you 🌹</p>
+</section>
+
+<footer>
+ A little website, a lot of feelings. ❤️
+</footer>
 
 <script>
-function showLetter() {
-  const letter = document.getElementById("letter");
-
-  if (letter.style.display === "block") {
-    letter.style.display = "none";
-  } else {
-    letter.style.display = "block";
-  }
+function openLetter(){
+ const letter=document.getElementById("letter");
+ letter.style.display=
+ letter.style.display==="block"?"none":"block";
+ if(letter.style.display==="block"){
+  letter.scrollIntoView({behavior:"smooth",block:"center"});
+ }
 }
 
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-  heart.innerHTML = ["❤️", "💗", "✨", "🌹"][
-    Math.floor(Math.random() * 4)
-  ];
-
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (12 + Math.random() * 20) + "px";
-  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
-
-  document.body.appendChild(heart);
-
-  setTimeout(() => heart.remove(), 10000);
+function createHeart(){
+ const h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML=["❤️","💗","🌹","✨"][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(15+Math.random()*20)+"px";
+ h.style.animationDuration=(5+Math.random()*5)+"s";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),10000);
 }
-
-setInterval(createHeart, 500);
+setInterval(createHeart,600);
 </script>
 
 </body>
